@@ -270,7 +270,25 @@ func (p *Parser) streetAgreement(r reference, a *address.Address) (agreement, bo
 	if hasCity {
 		present, err := r.check("city street "+a.City+" "+a.Region+" "+street, func() (bool, error) {
 			match, err := p.zipcity.MatchCityStateAndStreet(a.City, a.Region, street)
-			return presentMatch(match), err
+			if err != nil || presentMatch(match) || hasZip {
+				return presentMatch(match), err
+			}
+			// No ZIP to hold the street against, so a miss may only mean the
+			// city is abbreviated (NY, BKLYN). A city zipcity knows keeps its
+			// miss (PALM BEACH is not WEST PALM BEACH). Otherwise the street is
+			// asked of the city the abbreviation most likely means, the one seen
+			// for the most ZIP Codes: any city it could stand for holding the
+			// street is too weak (NY reaches NORTH BAY).
+			for range p.zipcity.ZipsKnownFor(a.Region, a.City) {
+				return false, nil
+			}
+			var likely zipcity.CityCandidate
+			for _, c := range p.zipcity.CitiesMatchingStreet(a.Region, a.City, street) {
+				if c.Zips > likely.Zips {
+					likely = c
+				}
+			}
+			return likely.StreetFound, nil
 		})
 		if err != nil {
 			return unknown, false
