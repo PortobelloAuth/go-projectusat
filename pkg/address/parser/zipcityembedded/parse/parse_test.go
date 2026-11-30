@@ -1149,6 +1149,10 @@ func TestABareNumberSettlesToTheOrdinalTheDataHolds(t *testing.T) {
 		{"541 W 143 ST\nNEW YORK, NY 10031", "541", "W", "143RD", "ST"},
 		// Control: already the form the data holds.
 		{"219 E 121ST ST\nNEW YORK, NY 10035", "219", "E", "121ST", "ST"},
+		// go-projectusat#262: abbreviated city and no ZIP; the cities NY could
+		// stand for are asked (zipcity CitiesMatchingStreet).
+		{"219 E121ST\nNY, NY", "219", "E", "121ST", "ST"},
+		{"400 E 30 ST\nNY, NY", "400", "E", "30TH", "ST"},
 	}
 
 	p, err := parse.New()
