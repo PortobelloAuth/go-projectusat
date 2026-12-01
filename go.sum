@@ -13,6 +13,8 @@ github.com/poetic-systems/zipcity v0.1.0-alpha.3 h1:D5Vq1x1sOXCBx4p5GIVmNN2cPh7x
 github.com/poetic-systems/zipcity v0.1.0-alpha.3/go.mod h1:wqkYtdCgWdJftdXLN8nk9EOOdyCo07sQ0068a53Kpdo=
 github.com/poetic-systems/zipcity v0.1.0-alpha.3.0.20261128200128-d783ad302372 h1:cfQm16GrWDTaYGSw4Nz5IAThgoZwjJni9WPVuKfCb4M=
 github.com/poetic-systems/zipcity v0.1.0-alpha.3.0.20261128200128-d783ad302372/go.mod h1:lcpHA4wvg/T2lKL4SwObWWquT6mVTu8a8caO9r2xkz4=
+github.com/poetic-systems/zipcity v0.1.0-alpha.3.0.20261201000045-5bc21ebab1ff h1:SZRaQv2ZZ6Uc24FtY+GPJC9Zr48FQ56DZjqlsnrQfKc=
+github.com/poetic-systems/zipcity v0.1.0-alpha.3.0.20261201000045-5bc21ebab1ff/go.mod h1:lcpHA4wvg/T2lKL4SwObWWquT6mVTu8a8caO9r2xkz4=
 github.com/twmb/murmur3 v1.1.8 h1:8Yt9taO/WN3l08xErzjeschgZU2QSrwm1kclYq+0aRg=
 github.com/twmb/murmur3 v1.1.8/go.mod h1:Qq/R7NUyOfr65zD+6Q5IHKsJLwP7exErjN6lyyq3OSQ=
 golang.org/x/text v0.41.0 h1:vz/seA0lnX87Othu2f/0L24RcgrXD9/YFTSuGjj3rH8=
