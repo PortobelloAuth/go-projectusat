@@ -191,6 +191,18 @@ func (p *Parser) choose(r reference, candidates []*address.CandidateAddress) *ad
 		if splitOff(b, a) {
 			return false
 		}
+		// A street suffix the city would swallow is the suffix (#293): in
+		// 400 E 30 ST, BK, NY 11226 the data knows neither BK nor ST BK, and
+		// ST BK reads as well as a city as BK does, but ST is the word every
+		// street line ends in and no city was asked for it. Where two
+		// readings are the same words and differ only in whether the city
+		// took the suffix, take the one that kept it.
+		if suffixKept(a, b) {
+			return true
+		}
+		if suffixKept(b, a) {
+			return false
+		}
 		// prefer the candidate that respects directionals
 		idirectionals := unsplitDirectional(a.StreetName, false) + unsplitDirectional(a.StreetName, true)
 		jdirectionals := unsplitDirectional(b.StreetName, false) + unsplitDirectional(b.StreetName, true)
@@ -230,6 +242,18 @@ func splitOff(split, whole *address.Address) bool {
 	}
 	dir, err := directionals.NormalizeDirectional(tail)
 	return err == nil && dir == want
+}
+
+// suffixKept reports whether kept is the same address as swallowed with the
+// street suffix that begins swallowed's city read as the suffix instead of as
+// the first word of the city.
+func suffixKept(kept, swallowed *address.Address) bool {
+	if kept.StreetSuffix == "" || swallowed.StreetSuffix != "" ||
+		kept.Predirectional != swallowed.Predirectional || kept.StreetName != swallowed.StreetName {
+		return false
+	}
+	rest, ok := strings.CutPrefix(swallowed.City, kept.StreetSuffix+" ")
+	return ok && rest == kept.City
 }
 
 func unsplitDirectional(streetname string, post bool) int {

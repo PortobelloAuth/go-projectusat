@@ -1373,3 +1373,29 @@ func TestADirectionalBeforeTheSuffixIsPlacedByTheData(t *testing.T) {
 		}
 	}
 }
+
+// ST in a street suffix position stays the suffix when the city is an
+// abbreviation (#293): it is not read as SAINT and absorbed into the name.
+func TestASuffixStStaysTheSuffixBesideAnAbbreviatedCity(t *testing.T) {
+	cases := []struct{ source, predir, name, suffix string }{
+		{"400 E 30 ST, BK, NY 11226", "E", "30", "ST"},
+		{"400 E 30 ST, BK, NY", "E", "30", "ST"},
+		{"400 E 30 ST, BROOKLYN, NY 11226", "E", "30", "ST"},
+	}
+
+	p, err := parse.New()
+	if err != nil {
+		t.Fatalf("unable to instantiate parser: %s", err)
+	}
+	for _, tc := range cases {
+		got, err := p.Parse(tc.source)
+		if err != nil {
+			t.Errorf("%q: %v", tc.source, err)
+			continue
+		}
+		if got.Predirectional != tc.predir || got.StreetName != tc.name || got.StreetSuffix != tc.suffix {
+			t.Errorf("%q: got %q|%q|%q, want %q|%q|%q", tc.source,
+				got.Predirectional, got.StreetName, got.StreetSuffix, tc.predir, tc.name, tc.suffix)
+		}
+	}
+}
