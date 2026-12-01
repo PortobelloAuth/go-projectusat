@@ -126,6 +126,7 @@ func (p *Parser) Parse(source string) (*address.Address, error) {
 	}
 	tokens = p.respace(tokens, best)
 	tokens = p.spellOut(tokens, best)
+	tokens = p.respell(tokens, best)
 	tokens = p.unfuse(tokens, best)
 	p.streetWindow(tokens, best)
 	return best.Address, nil

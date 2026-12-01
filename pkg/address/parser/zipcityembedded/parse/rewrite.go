@@ -9,6 +9,8 @@ import (
 	"github.com/PortobelloAuth/go-projectusat/pkg/address"
 	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
 	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
+	"github.com/PortobelloAuth/go-projectusat/pkg/streetsuffixes"
+	"github.com/hbollon/go-edlib"
 )
 
 // firmLine reports the topmost physical line as a business name, or "" where
@@ -177,6 +179,71 @@ func (p *Parser) spellOut(tokens []token.Token, best *address.CandidateAddress) 
 	}
 	*best = *reread
 	return spelled
+}
+
+// respell corrects a misspelled street suffix — PAKWAY, BOULEVAD — where the
+// ZIP Code's street data holds the street with the corrected suffix and not as
+// typed, re-reads the tokens with the suffix spelled right, and returns the
+// tokens it read.
+//
+// go-projectusat#275. ORENCO STATION PAKWAY is no street in 97124, NE ORENCO
+// STATION PKWY is, and the only thing between them is one dropped letter.
+// Nothing in the token says PAKWAY is a typo rather than a name, so, like
+// unfuse and respace, the data decides: the last word of a reading with no
+// suffix is offered the one suffix it is closest to (see suffixFor), and the
+// re-read is taken only where the ZIP holds it exactly and did not hold the
+// street as typed. Data promotes and never rejects, so with no ZIP Code, or
+// no answer, the tokens stand.
+func (p *Parser) respell(tokens []token.Token, best *address.CandidateAddress) []token.Token {
+	if !recognizable(best.Address) || best.Address.StreetSuffix != "" || !zip5.MatchString(best.Address.Postal) {
+		return tokens
+	}
+	r := reference{}
+	if p.held(r, best.Address) {
+		return tokens
+	}
+	name := covered(best, claim.PartStreetName)
+	if len(name) < 2 {
+		return tokens
+	}
+	last := name[len(name)-1]
+	suffix, ok := suffixFor(strings.ToUpper(tokens[last].Text))
+	if !ok {
+		return tokens
+	}
+
+	respelled := slices.Clone(tokens)
+	respelled[last].Text = suffix
+	reread := p.readLine(respelled, true)
+	if reread == nil || !recognizable(reread.Address) || reread.Address.StreetSuffix != suffix || !p.exactInZip(r, reread.Address) {
+		return tokens
+	}
+	*best = *reread
+	return respelled
+}
+
+// suffixFor is the abbreviation of the street suffix word is a misspelling of:
+// streetsuffixes' fuzzy match, kept only where one of that suffix's spellings
+// begins with word's letter and is at most two edits from it. A word that is
+// already a suffix is not misspelled.
+func suffixFor(word string) (string, bool) {
+	if _, err := streetsuffixes.NormalizeStreetSuffixAbreviation(word); err == nil {
+		return "", false
+	}
+	short, err := streetsuffixes.FuzzyNormalizeStreetSuffixAbreviation(word)
+	if err != nil {
+		return "", false
+	}
+	info, err := streetsuffixes.Info(short, false)
+	if err != nil {
+		return "", false
+	}
+	for _, s := range append([]string{info.Primary, info.Short}, info.Alt...) {
+		if strings.HasPrefix(s, word[:1]) && edlib.DamerauLevenshteinDistance(word, s) <= 2 {
+			return short, true
+		}
+	}
+	return "", false
 }
 
 // fusedNumber is a number with letters run onto its end: 400E, 199HENRY,
