@@ -1218,15 +1218,17 @@ func TestASpaceInsideAStreetNameSettlesToTheSpellingTheDataHolds(t *testing.T) {
 }
 
 // A misspelled suffix settles to the suffix it is closest to only where the
-// ZIP Code's street data holds the corrected street (#275).
+// ZIP Code's or city's street data holds the corrected street (#275).
 func TestAMisspelledSuffixSettlesOnlyWhereTheZipHoldsTheStreet(t *testing.T) {
 	cases := []struct {
 		source               string
 		predir, name, suffix string
 	}{
 		{"1341 Northeast Orenco Station Pakway, Hillsboro, OR 97124", "NE", "ORENCO STATION", "PKWY"},
-		// No ZIP Code: nothing confirms the reading, so the word stands.
-		{"1341 Northeast Orenco Station Pakway, Hillsboro, OR", "NE", "ORENCO STATION PAKWAY", ""},
+		// No ZIP Code: the city and region confirm the reading instead.
+		{"1341 Northeast Orenco Station Pakway, Hillsboro, OR", "NE", "ORENCO STATION", "PKWY"},
+		// Neither a ZIP Code nor a city: nothing confirms it, so the word stands.
+		{"1341 Northeast Orenco Station Pakway", "NE", "ORENCO STATION PAKWAY", ""},
 		// A ZIP Code that does not hold the corrected street.
 		{"1341 Northeast Orenco Station Pakway, New York, NY 10001", "NE", "ORENCO STATION PAKWAY", ""},
 	}

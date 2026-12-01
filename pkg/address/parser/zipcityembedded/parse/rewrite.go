@@ -192,10 +192,11 @@ func (p *Parser) spellOut(tokens []token.Token, best *address.CandidateAddress) 
 // unfuse and respace, the data decides: the last word of a reading with no
 // suffix is offered the one suffix it is closest to (see suffixFor), and the
 // re-read is taken only where the ZIP holds it exactly and did not hold the
-// street as typed. Data promotes and never rejects, so with no ZIP Code, or
-// no answer, the tokens stand.
+// street as typed. Without a ZIP Code the city and region stand in for it.
+// Data promotes and never rejects, so with neither, or no answer, the tokens
+// stand.
 func (p *Parser) respell(tokens []token.Token, best *address.CandidateAddress) []token.Token {
-	if !recognizable(best.Address) || best.Address.StreetSuffix != "" || !zip5.MatchString(best.Address.Postal) {
+	if !recognizable(best.Address) || best.Address.StreetSuffix != "" {
 		return tokens
 	}
 	r := reference{}
@@ -215,11 +216,21 @@ func (p *Parser) respell(tokens []token.Token, best *address.CandidateAddress) [
 	respelled := slices.Clone(tokens)
 	respelled[last].Text = suffix
 	reread := p.readLine(respelled, true)
-	if reread == nil || !recognizable(reread.Address) || reread.Address.StreetSuffix != suffix || !p.exactInZip(r, reread.Address) {
+	if reread == nil || !recognizable(reread.Address) || reread.Address.StreetSuffix != suffix || !p.confirmed(r, reread.Address) {
 		return tokens
 	}
 	*best = *reread
 	return respelled
+}
+
+// confirmed reports whether the data holds a reading's street exactly: the ZIP
+// Code's street filter where the reading has a ZIP Code, and otherwise the
+// city and region, which hold it when the city is one zipcity knows.
+func (p *Parser) confirmed(r reference, a *address.Address) bool {
+	if zip5.MatchString(a.Postal) {
+		return p.exactInZip(r, a)
+	}
+	return p.agrees(r, a)
 }
 
 // suffixFor is the abbreviation of the street suffix word is a misspelling of:
