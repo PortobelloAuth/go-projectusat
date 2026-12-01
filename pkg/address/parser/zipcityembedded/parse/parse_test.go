@@ -1217,6 +1217,39 @@ func TestASpaceInsideAStreetNameSettlesToTheSpellingTheDataHolds(t *testing.T) {
 	}
 }
 
+// A misspelled suffix settles to the suffix it is closest to only where the
+// ZIP Code's or city's street data holds the corrected street (#275).
+func TestAMisspelledSuffixSettlesOnlyWhereTheZipHoldsTheStreet(t *testing.T) {
+	cases := []struct {
+		source               string
+		predir, name, suffix string
+	}{
+		{"1341 Northeast Orenco Station Pakway, Hillsboro, OR 97124", "NE", "ORENCO STATION", "PKWY"},
+		// No ZIP Code: the city and region confirm the reading instead.
+		{"1341 Northeast Orenco Station Pakway, Hillsboro, OR", "NE", "ORENCO STATION", "PKWY"},
+		// Neither a ZIP Code nor a city: nothing confirms it, so the word stands.
+		{"1341 Northeast Orenco Station Pakway", "NE", "ORENCO STATION PAKWAY", ""},
+		// A ZIP Code that does not hold the corrected street.
+		{"1341 Northeast Orenco Station Pakway, New York, NY 10001", "NE", "ORENCO STATION PAKWAY", ""},
+	}
+
+	p, err := parse.New()
+	if err != nil {
+		t.Fatalf("unable to instantiate parser: %s", err)
+	}
+	for _, tc := range cases {
+		got, err := p.Parse(tc.source)
+		if err != nil {
+			t.Errorf("%q: %v", tc.source, err)
+			continue
+		}
+		if got.Predirectional != tc.predir || got.StreetName != tc.name || got.StreetSuffix != tc.suffix {
+			t.Errorf("%q: got %q|%q|%q, want %q|%q|%q", tc.source,
+				got.Predirectional, got.StreetName, got.StreetSuffix, tc.predir, tc.name, tc.suffix)
+		}
+	}
+}
+
 // A lettered or numbered county road followed by a unit reads the unit as a
 // unit when the data cannot say the unit is part of the name (#271).
 func TestACountyRoadFollowedByAUnitKeepsTheUnitSeparate(t *testing.T) {
