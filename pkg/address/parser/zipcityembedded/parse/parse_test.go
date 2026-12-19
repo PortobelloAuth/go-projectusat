@@ -1399,3 +1399,33 @@ func TestASuffixStStaysTheSuffixBesideAnAbbreviatedCity(t *testing.T) {
 		}
 	}
 }
+
+// A directional variant the city-state filter alone matched must not confirm
+// a reading when the reading has no ZIP Code to corroborate it (#296):
+// BROOKLYN NY answers W EAST 29 ST, which no Brooklyn ZIP Code holds, and
+// that hit kept EAST 29 as the street name and the ordinal rewrite to E 29TH
+// ST from ever being tried.
+func TestAVariantHitWithoutAZipNeedsACityZipToHoldIt(t *testing.T) {
+	sources := []string{
+		"1000 E 29 ST, BK, NY",
+		"1000 E 29 ST, BROOKLYN, NY",
+		"1000 E 29 ST, NY, NY",
+		"1000 E 29 ST, BROOKLYN, NY 11210",
+	}
+
+	p, err := parse.New()
+	if err != nil {
+		t.Fatalf("unable to instantiate parser: %s", err)
+	}
+	for _, source := range sources {
+		got, err := p.Parse(source)
+		if err != nil {
+			t.Errorf("%q: %v", source, err)
+			continue
+		}
+		if got.Predirectional != "E" || got.StreetName != "29TH" || got.StreetSuffix != "ST" {
+			t.Errorf("%q: got %q|%q|%q, want E|29TH|ST", source,
+				got.Predirectional, got.StreetName, got.StreetSuffix)
+		}
+	}
+}
