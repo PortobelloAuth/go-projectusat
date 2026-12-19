@@ -270,8 +270,11 @@ func (p *Parser) streetAgreement(r reference, a *address.Address) (agreement, bo
 	if hasCity {
 		present, err := r.check("city street "+a.City+" "+a.Region+" "+street, func() (bool, error) {
 			match, err := p.zipcity.MatchCityStateAndStreet(a.City, a.Region, street)
-			if err != nil || presentMatch(match) || hasZip {
+			if err != nil || hasZip {
 				return presentMatch(match), err
+			}
+			if match.Found() {
+				return p.heldWithoutZip(a.Region, a.City, match), nil
 			}
 			// No ZIP to hold the street against, so a miss may only mean the
 			// city is abbreviated (NY, BKLYN). A city zipcity knows keeps its
@@ -288,7 +291,11 @@ func (p *Parser) streetAgreement(r reference, a *address.Address) (agreement, bo
 					likely = c
 				}
 			}
-			return likely.StreetFound, nil
+			if !likely.StreetFound {
+				return false, nil
+			}
+			match, err = p.zipcity.MatchCityStateAndStreet(likely.City, a.Region, street)
+			return err == nil && p.heldWithoutZip(a.Region, likely.City, match), err
 		})
 		if err != nil {
 			return unknown, false
@@ -300,6 +307,37 @@ func (p *Parser) streetAgreement(r reference, a *address.Address) (agreement, bo
 		return foldStreetAnswers(inZip, inCity), true
 	}
 	return answerFor(inZip || inCity), true
+}
+
+// heldWithoutZip decides whether a city-state match counts as present for a
+// reading with no ZIP Code. An exact hit does. A variant-only hit counts only
+// when some ZIP Code the city has been seen for holds one of the variants
+// exactly: that is the second, independent filter the ZIP path folds in
+// through foldStreetAnswers, asked of the city's codes because the reading
+// has none of its own.
+//
+// A variant-only hit needs it more than an exact one: the city filter tried
+// up to 16 variants to find it, so a spurious one turns up about 1-0.995^16,
+// or 8%, of the time. That is how 1000 E 29 ST, BROOKLYN, NY read EAST 29 as
+// the street name (go-projectusat#296): BROOKLYN NY answers W EAST 29 ST,
+// which none of Brooklyn's 47 ZIP Codes holds, while four of them hold E
+// 29TH ST; BK, NY reached the same hit through CitiesMatchingStreet, whose
+// StreetFound counts variants too. A city with no codes to ask keeps the hit,
+// as it did before.
+func (p *Parser) heldWithoutZip(region, city string, match zipcity.Match) bool {
+	if match.Exact {
+		return true
+	}
+	asked := false
+	for zip := range p.zipcity.ZipsKnownFor(region, city) {
+		asked = true
+		for _, v := range match.Variants {
+			if held, err := p.zipcity.CheckZipAndStreet(zip, v); err == nil && held {
+				return true
+			}
+		}
+	}
+	return !asked
 }
 
 // presentMatch decides whether a zipcity.Match counts as present. It is just
