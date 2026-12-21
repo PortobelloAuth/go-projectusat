@@ -129,7 +129,37 @@ func (p *Parser) Parse(source string) (*address.Address, error) {
 	tokens = p.respell(tokens, best)
 	tokens = p.unfuse(tokens, best)
 	p.streetWindow(tokens, best)
+	p.spellOutCity(best.Address)
 	return best.Address, nil
+}
+
+// spellOutCity spells out an abbreviated city the ZIP Code has never been seen
+// with (NY, BK, BX, BKLYN) as the city zipcity reads it as (a known abbreviation or an
+// initialism) that is also known for the code. A city zipcity knows for the
+// code is left as written, and so is one with no such reading. See #301.
+func (p *Parser) spellOutCity(a *address.Address) {
+	zip := zip5.FindStringSubmatch(a.Postal)
+	if zip == nil || a.City == "" || placeholder(a) {
+		return
+	}
+	if known, err := p.zipcity.CheckZipAndCity(zip[1], a.City); err != nil || known {
+		return
+	}
+	known := map[string]bool{}
+	for state, city := range p.zipcity.CitiesKnownFor(zip[1]) {
+		if state == a.Region {
+			known[city] = true
+		}
+	}
+	var names []string
+	for _, c := range p.zipcity.CitiesMatching(a.Region, a.City) {
+		if known[c.City] && (c.Rule.String() == "known" || c.Rule.String() == "initialism") {
+			names = append(names, c.City)
+		}
+	}
+	if len(names) > 0 {
+		a.City = names[0]
+	}
 }
 
 // readLine is read with the two layers that rewrite a chosen reading rather
