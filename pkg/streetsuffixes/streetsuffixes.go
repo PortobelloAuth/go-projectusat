@@ -82,7 +82,9 @@ func Info(src string, fuzzy bool) (*StreetSuffix, error) {
 	capitalized := strings.ToUpper(clean)
 	// if requested, fuzzy match keys
 	rkey := capitalized
-	if fuzzy && len(capitalized) > 3 {
+	// An exact key is its own best match (similarity 1.0), so skip the
+	// edit-distance scan over every key.
+	if _, exact := streetSuffixPrimaryMap[capitalized]; fuzzy && !exact && len(capitalized) > 3 {
 		matched, err := edlib.FuzzySearchThreshold(capitalized, streetSuffixKeys, 0.7, edlib.DamerauLevenshtein)
 		if err != nil {
 			// TODO: figure out how to let the user control logging in this library
