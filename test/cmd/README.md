@@ -91,7 +91,7 @@ Showing top 10 nodes out of 20
       flat  flat%   sum%        cum   cum%
      513kB 50.04% 50.04%      513kB 50.04%  runtime.mallocgc
   512.19kB 49.96%   100%   512.19kB 49.96%  regexp.onePassCopy
-         0     0%   100%   512.19kB 49.96%  github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/military.init
+         0     0%   100%   512.19kB 49.96%  github.com/poetic-systems/go-projectusat/pkg/addresstypes/military.init
          0     0%   100%   512.19kB 49.96%  regexp.Compile (inline)
          0     0%   100%   512.19kB 49.96%  regexp.MustCompile
          0     0%   100%   512.19kB 49.96%  regexp.compile
@@ -120,11 +120,11 @@ Showing top 10 nodes out of 64
     6.10MB 10.53% 90.42%     6.10MB 10.53%  github.com/poetic-systems/zipcity.New.func1
        3MB  5.19% 95.61%        3MB  5.19%  runtime.mallocgc
     1.50MB  2.59% 98.20%     1.50MB  2.59%  bufio.(*Scanner).Text (inline)
-    0.54MB  0.93% 99.14%     0.54MB  0.93%  github.com/PortobelloAuth/go-projectusat/pkg/businesswords.init.Collect[go.shape.string,go.shape.struct { Primary string; Short string; Alt []string }].Insert[go.shape.map[go.shape.string]go.shape.struct { Primary string; Short string; Alt []string },go.shape.string,go.shape.struct { Primary string; Short string; Alt []string }]-range1
+    0.54MB  0.93% 99.14%     0.54MB  0.93%  github.com/poetic-systems/go-projectusat/pkg/businesswords.init.Collect[go.shape.string,go.shape.struct { Primary string; Short string; Alt []string }].Insert[go.shape.map[go.shape.string]go.shape.struct { Primary string; Short string; Alt []string },go.shape.string,go.shape.struct { Primary string; Short string; Alt []string }]-range1
     0.50MB  0.86%   100%    28.19MB 48.70%  github.com/poetic-systems/zipcity/internal/bloomdata.(*BloomData).init.func1 (inline)
-         0     0%   100%    54.35MB 93.88%  github.com/PortobelloAuth/go-projectusat.Normalize
-         0     0%   100%     6.10MB 10.53%  github.com/PortobelloAuth/go-projectusat/pkg/address/parser.(*Parser).Parse
-         0     0%   100%    48.25MB 83.35%  github.com/PortobelloAuth/go-projectusat/pkg/address/parser.New
+         0     0%   100%    54.35MB 93.88%  github.com/poetic-systems/go-projectusat.Normalize
+         0     0%   100%     6.10MB 10.53%  github.com/poetic-systems/go-projectusat/pkg/address/parser.(*Parser).Parse
+         0     0%   100%    48.25MB 83.35%  github.com/poetic-systems/go-projectusat/pkg/address/parser.New
 (pprof) exit
 ```
 

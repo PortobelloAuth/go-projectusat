@@ -71,7 +71,7 @@ abbreviations for these cases.)
 ## API
 
 Package documentation for the latest version is available at
-[https://pkg.go.dev/github.com/PortobelloAuth/go-projectusat](https://pkg.go.dev/github.com/PortobelloAuth/go-projectusat).
+[https://pkg.go.dev/github.com/poetic-systems/go-projectusat](https://pkg.go.dev/github.com/poetic-systems/go-projectusat).
 A less comprehensive introduction is also included here.
 
 ### New()
@@ -194,7 +194,7 @@ been parsed by the internal parser (which may be a custom address parser or
 
 ```golang
 import (
-  "github.com/PortobelloAuth/go-projectusat/pkg/address/parser"
+  "github.com/poetic-systems/go-projectusat/pkg/address/parser"
 )
 
 usat, err := goprojectusat.New(
@@ -223,7 +223,7 @@ data store, API, or other custom parsing logic.
 
 ```golang
 import (
-  "github.com/PortobelloAuth/go-projectusat/pkg/address/parser/zipcityembedded"
+  "github.com/poetic-systems/go-projectusat/pkg/address/parser/zipcityembedded"
 )
 
 zc, err := zipcityembedded.New()

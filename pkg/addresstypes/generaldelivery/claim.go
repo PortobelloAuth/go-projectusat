@@ -1,8 +1,8 @@
 package generaldelivery
 
 import (
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
 )
 
 // Claims returns every reading of tokens this package can support.

@@ -4,12 +4,12 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/directionals"
-	"github.com/PortobelloAuth/go-projectusat/pkg/lastline"
-	"github.com/PortobelloAuth/go-projectusat/pkg/region"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/directionals"
+	"github.com/poetic-systems/go-projectusat/pkg/lastline"
+	"github.com/poetic-systems/go-projectusat/pkg/region"
 )
 
 // lastLines is the readings of the last line the data leaves standing.

@@ -3,7 +3,7 @@ package directionals_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/directionals"
+	"github.com/poetic-systems/go-projectusat/pkg/directionals"
 )
 
 var directionMap = map[string]string{

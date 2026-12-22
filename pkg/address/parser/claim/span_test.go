@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
 )
 
 func TestSpanEnd(t *testing.T) {

@@ -3,7 +3,7 @@ package ruralroute
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
 )
 
 // claimed renders the single claim Claims makes over source, as

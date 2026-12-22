@@ -1,8 +1,8 @@
 package lastline
 
 import (
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
 )
 
 // Candidate assembles a whole address from this last line and the street line

@@ -4,9 +4,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/privatemailbox"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/privatemailbox"
 )
 
 // Every address here is published in the specification or invented. See

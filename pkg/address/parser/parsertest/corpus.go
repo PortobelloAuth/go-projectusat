@@ -10,7 +10,7 @@
 // this package depending on either of them.
 package parsertest
 
-import "github.com/PortobelloAuth/go-projectusat/pkg/address"
+import "github.com/poetic-systems/go-projectusat/pkg/address"
 
 // Case is one address test: an input string, what goprojectusat.Normalize
 // should return for it, and where it came from.

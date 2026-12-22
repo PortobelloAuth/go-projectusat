@@ -3,7 +3,7 @@ package country_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/country"
+	"github.com/poetic-systems/go-projectusat/pkg/country"
 )
 
 func TestNormalizeCountry(t *testing.T) {

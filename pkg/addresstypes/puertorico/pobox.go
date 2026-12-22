@@ -6,11 +6,11 @@ import (
 
 	"github.com/poetic-systems/addresstables/puertorico"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/pobox"
-	"github.com/PortobelloAuth/go-projectusat/pkg/lastline"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/pobox"
+	"github.com/poetic-systems/go-projectusat/pkg/lastline"
 )
 
 // poBoxWords are the Spanish spellings of the post office box designator, held

@@ -5,13 +5,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer/normalizeroptions"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/generaldelivery"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/pobox"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/puertorico"
-	"github.com/PortobelloAuth/go-projectusat/pkg/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer/normalizeroptions"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/generaldelivery"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/pobox"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/puertorico"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 )
 
 func TestContentNormalizerBasicStreet(t *testing.T) {

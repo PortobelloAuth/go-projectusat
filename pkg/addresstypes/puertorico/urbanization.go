@@ -5,7 +5,7 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 	"github.com/poetic-systems/addresstables/puertorico"
 )
 

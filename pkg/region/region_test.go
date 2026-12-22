@@ -3,7 +3,7 @@ package region_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/region"
+	"github.com/poetic-systems/go-projectusat/pkg/region"
 )
 
 func TestNormalizeRegion(t *testing.T) {

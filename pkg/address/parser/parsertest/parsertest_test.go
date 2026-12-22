@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/parsertest"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ordinarystreet"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/parsertest"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ordinarystreet"
 )
 
 // TestRunReportsPerCase checks Run and Result.Pass against a stub parser

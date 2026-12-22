@@ -3,8 +3,8 @@ package normalizeroptions_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer/normalizeroptions"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer/normalizeroptions"
 )
 
 // The original is a copy: normalizing the address must not change it.

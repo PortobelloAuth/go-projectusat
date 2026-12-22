@@ -1,11 +1,11 @@
 package military
 
 import (
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/lastline"
-	"github.com/PortobelloAuth/go-projectusat/pkg/textutil"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/lastline"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 // MilitaryAddress is the AddressType for an overseas APO, FPO or DPO address.

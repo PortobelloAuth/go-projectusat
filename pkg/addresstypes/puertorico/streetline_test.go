@@ -3,7 +3,7 @@ package puertorico_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/puertorico"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/puertorico"
 )
 
 // The standard's own street lines, pp. 24-27. Each is already in its correct

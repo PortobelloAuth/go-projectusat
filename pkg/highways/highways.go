@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/region"
+	"github.com/poetic-systems/go-projectusat/pkg/region"
 	"github.com/poetic-systems/addresstables/regions"
 )
 

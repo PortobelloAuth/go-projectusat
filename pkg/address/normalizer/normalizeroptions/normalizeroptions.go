@@ -1,8 +1,8 @@
 package normalizeroptions
 
 import (
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 )
 
 // AddressNormalizationOptions controls exchange/matching variants of normalization.

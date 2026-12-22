@@ -3,7 +3,7 @@ package streetsuffixes_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/streetsuffixes"
+	"github.com/poetic-systems/go-projectusat/pkg/streetsuffixes"
 )
 
 func TestNormalizeStreetSuffixPrimary(t *testing.T) {

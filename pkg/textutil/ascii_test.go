@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/textutil"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 // asciiInputs probe run boundaries, every RE2 space, spaces RE2 does not

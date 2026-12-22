@@ -1,11 +1,11 @@
 package parse
 
 import (
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ordinarystreet"
-	"github.com/PortobelloAuth/go-projectusat/pkg/textutil"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ordinarystreet"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 // agrees reports whether zipcity recognizes a reading's street.

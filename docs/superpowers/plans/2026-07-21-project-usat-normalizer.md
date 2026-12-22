@@ -2,15 +2,15 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Deliver working, tested Go code for Project US@ address normalization that can be PR'd incrementally to [PortobelloAuth/go-projectusat](https://github.com/PortobelloAuth/go-projectusat).
+**Goal:** Deliver working, tested Go code for Project US@ address normalization that can be PR'd incrementally to [poetic-systems/go-projectusat](https://github.com/poetic-systems/go-projectusat).
 
 **Architecture:** Keep the existing `pkg/*` component packages as pure normalizers (lookup tables + `Normalize*` functions). Add a root-package structured `Address` model and field-level / whole-address normalizers that compose those packages. Defer free-text multi-line parsing until structured normalization is solid. Prefer small, reviewable PRs that each leave `go test ./...` green.
 
-**Tech Stack:** Go 1.25+, module `github.com/PortobelloAuth/go-projectusat`, deps `github.com/anyascii/go`, `github.com/hbollon/go-edlib`, `golang.org/x/text`. Apache-2.0. Table-driven tests matching `pkg/directionals` and `pkg/diacritics` style.
+**Tech Stack:** Go 1.25+, module `github.com/poetic-systems/go-projectusat`, deps `github.com/anyascii/go`, `github.com/hbollon/go-edlib`, `golang.org/x/text`. Apache-2.0. Table-driven tests matching `pkg/directionals` and `pkg/diacritics` style.
 
 ## Global Constraints
 
-- Module path remains `github.com/PortobelloAuth/go-projectusat` (do not rename for local branding).
+- Module path remains `github.com/poetic-systems/go-projectusat` (do not rename for local branding).
 - API is unstable; still export small, documented surfaces only.
 - Alphabetical address text is uppercase in normalized **content** output (Project US@ letter-case rule), except where a package already documents a deliberate deviation (e.g. `diacritics.Substitute` returns lowercase per Appendix A table).
 - Unknown fields: blank string; the token `UNKNOWN` normalizes to blank.

@@ -4,10 +4,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/directionals"
-	"github.com/PortobelloAuth/go-projectusat/pkg/region"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/directionals"
+	"github.com/poetic-systems/go-projectusat/pkg/region"
 )
 
 // maxSpan bounds how many tokens a highway name can cover: four for the

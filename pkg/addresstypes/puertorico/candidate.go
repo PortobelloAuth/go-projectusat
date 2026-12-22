@@ -5,15 +5,15 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer/normalizerfn"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer/normalizeroptions"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/puertorico/ruralroute"
-	endirectionals "github.com/PortobelloAuth/go-projectusat/pkg/directionals"
-	"github.com/PortobelloAuth/go-projectusat/pkg/lastline"
-	"github.com/PortobelloAuth/go-projectusat/pkg/textutil"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer/normalizerfn"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer/normalizeroptions"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/puertorico/ruralroute"
+	endirectionals "github.com/poetic-systems/go-projectusat/pkg/directionals"
+	"github.com/poetic-systems/go-projectusat/pkg/lastline"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 var whitespace = regexp.MustCompile(`\s+`)

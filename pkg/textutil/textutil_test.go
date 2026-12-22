@@ -3,7 +3,7 @@ package textutil_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/textutil"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 func TestCollapseSpace(t *testing.T) {

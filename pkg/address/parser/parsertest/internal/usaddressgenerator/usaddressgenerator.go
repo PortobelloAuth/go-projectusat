@@ -29,12 +29,12 @@ import (
 	"slices"
 	"strings"
 
-	goprojectusat "github.com/PortobelloAuth/go-projectusat"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ordinarystreet"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/pobox"
-	"github.com/PortobelloAuth/go-projectusat/pkg/textutil"
+	goprojectusat "github.com/poetic-systems/go-projectusat"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ordinarystreet"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/pobox"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 // fixtureFiles are the datamade/usaddress tagged-address corpora parsertest
@@ -498,12 +498,12 @@ func render(cases []generatedCase) ([]byte, error) {
 			return c.WantFields != nil && reflect.TypeOf(c.WantFields.Type) == reflect.TypeOf(t)
 		})
 	}
-	b.WriteString("import (\n\t\"github.com/PortobelloAuth/go-projectusat/pkg/address\"\n")
+	b.WriteString("import (\n\t\"github.com/poetic-systems/go-projectusat/pkg/address\"\n")
 	if usesType(&ordinarystreet.OrdinaryStreetAddress{}) {
-		b.WriteString("\t\"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ordinarystreet\"\n")
+		b.WriteString("\t\"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ordinarystreet\"\n")
 	}
 	if usesType(&pobox.POBoxAddress{}) {
-		b.WriteString("\t\"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/pobox\"\n")
+		b.WriteString("\t\"github.com/poetic-systems/go-projectusat/pkg/addresstypes/pobox\"\n")
 	}
 	b.WriteString(")\n\n")
 

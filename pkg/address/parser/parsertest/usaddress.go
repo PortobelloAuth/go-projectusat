@@ -3,7 +3,7 @@ package parsertest
 import (
 	"fmt"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
 )
 
 //go:generate go run ./internal/usaddressgenerator/usaddressgenerator.go
