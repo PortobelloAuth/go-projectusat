@@ -3,8 +3,8 @@ package diacritics_test
 import (
 	"testing"
 
-	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 	appendixa "github.com/poetic-systems/addresstables/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 )
 
 // transliterations names the rows where Transliterate deliberately parts

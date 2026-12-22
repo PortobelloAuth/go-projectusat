@@ -5,10 +5,10 @@ import (
 	"maps"
 	"strings"
 
+	"github.com/poetic-systems/addresstables/directionals"
 	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
 	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
 	"github.com/poetic-systems/go-projectusat/pkg/textutil"
-	"github.com/poetic-systems/addresstables/directionals"
 )
 
 // spanishDirectionMap and spanishDirectionShortMap hold only the eight

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/poetic-systems/go-projectusat/pkg/region"
 	"github.com/poetic-systems/addresstables/regions"
+	"github.com/poetic-systems/go-projectusat/pkg/region"
 )
 
 /*

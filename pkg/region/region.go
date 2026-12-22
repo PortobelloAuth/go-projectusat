@@ -17,9 +17,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 	"github.com/hbollon/go-edlib"
 	"github.com/poetic-systems/addresstables/regions"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 // RegionInfo is a shared row plus the one thing a parser needs that a table of

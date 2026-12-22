@@ -5,8 +5,8 @@ import (
 	"maps"
 	"strings"
 
-	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 	"github.com/poetic-systems/addresstables/puertorico"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 )
 
 // urbanizationDesignators are the spellings that open an urbanization, mapped

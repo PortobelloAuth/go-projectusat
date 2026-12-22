@@ -17,9 +17,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 	"github.com/hbollon/go-edlib"
 	"github.com/poetic-systems/addresstables/streetsuffixes"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 type StreetSuffix struct {
