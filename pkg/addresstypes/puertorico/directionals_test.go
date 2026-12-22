@@ -3,11 +3,11 @@ package puertorico_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer/normalizerfn"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer/normalizeroptions"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/puertorico"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer/normalizerfn"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer/normalizeroptions"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/puertorico"
 )
 
 // reading is a Claim flattened to the token text it covers, mirroring

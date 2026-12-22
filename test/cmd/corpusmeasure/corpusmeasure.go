@@ -18,9 +18,9 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/parsertest"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/zipcityembedded"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/parsertest"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/zipcityembedded"
 )
 
 func newParserUnderTest() (parser.ParsingFunc, error) {

@@ -3,8 +3,8 @@ package zipcityembedded
 import (
 	"sync"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	zcparser "github.com/PortobelloAuth/go-projectusat/pkg/address/parser/zipcityembedded/parse"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	zcparser "github.com/poetic-systems/go-projectusat/pkg/address/parser/zipcityembedded/parse"
 )
 
 // zipcityembedded.Parser wraps zipcityembedded/parse.Parser in sync.OnceValue(...) so that

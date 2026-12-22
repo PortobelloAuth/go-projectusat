@@ -4,7 +4,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 )
 
 // StripOptions controls which punctuation characters StripPunctuation retains.

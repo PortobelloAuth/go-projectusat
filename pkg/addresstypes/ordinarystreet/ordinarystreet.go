@@ -29,7 +29,7 @@
 package ordinarystreet
 
 import (
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
 )
 
 // OrdinaryStreetAddress is the AddressType for an ordinary street address.

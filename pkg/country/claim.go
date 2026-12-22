@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
 )
 
 // maxSpan is the longest country name in the vocabulary, measured in tokens

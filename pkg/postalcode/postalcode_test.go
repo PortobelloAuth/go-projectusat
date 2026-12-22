@@ -3,7 +3,7 @@ package postalcode_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/postalcode"
+	"github.com/poetic-systems/go-projectusat/pkg/postalcode"
 )
 
 func TestNormalizePostal(t *testing.T) {

@@ -4,12 +4,12 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer/normalizerfn"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer/normalizeroptions"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser"
-	"github.com/PortobelloAuth/go-projectusat/pkg/diacritics"
-	"github.com/PortobelloAuth/go-projectusat/pkg/directionals"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer/normalizerfn"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer/normalizeroptions"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/directionals"
 )
 
 // NormalizingAddressType is an interface describing an AddressType that has a

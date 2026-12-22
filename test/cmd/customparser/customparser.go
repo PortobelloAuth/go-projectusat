@@ -8,10 +8,10 @@ import (
 	"runtime/pprof"
 	"time"
 
-	goprojectusat "github.com/PortobelloAuth/go-projectusat"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/parsertest"
+	goprojectusat "github.com/poetic-systems/go-projectusat"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/parsertest"
 )
 
 func main() {

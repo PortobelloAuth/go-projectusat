@@ -3,9 +3,9 @@ package generaldelivery_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/generaldelivery"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/generaldelivery"
 )
 
 func claims(source string) []claim.Claim {

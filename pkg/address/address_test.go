@@ -3,9 +3,9 @@ package address_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ruralroute"
-	"github.com/PortobelloAuth/go-projectusat/pkg/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ruralroute"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 )
 
 func TestFormatStreetLine(t *testing.T) {

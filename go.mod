@@ -1,4 +1,4 @@
-module github.com/PortobelloAuth/go-projectusat
+module github.com/poetic-systems/go-projectusat
 
 go 1.26.0
 

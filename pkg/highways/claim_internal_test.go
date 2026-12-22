@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
 )
 
 // claimsReference is Claims as it was before the performance work on #194:

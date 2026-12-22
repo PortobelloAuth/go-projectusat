@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	goprojectusat "github.com/PortobelloAuth/go-projectusat"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser"
+	goprojectusat "github.com/poetic-systems/go-projectusat"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser"
 )
 
 // Result is one Case run through a parser.

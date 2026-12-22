@@ -3,7 +3,7 @@ package highways_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/highways"
+	"github.com/poetic-systems/go-projectusat/pkg/highways"
 )
 
 func TestNormalizeStreetName(t *testing.T) {

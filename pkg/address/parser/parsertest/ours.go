@@ -1,8 +1,8 @@
 package parsertest
 
 import (
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ordinarystreet"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ordinarystreet"
 )
 
 // OursCases are hard cases the address stack found on its own, rather than

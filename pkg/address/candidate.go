@@ -1,7 +1,7 @@
 package address
 
 import (
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
 )
 
 // CandidateAddress is one address type's complete reading of an address.

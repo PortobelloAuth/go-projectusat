@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 )
 
 // numberedStreetNameFields is how many tokens the street name of a numbered

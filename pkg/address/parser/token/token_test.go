@@ -3,7 +3,7 @@ package token_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
 )
 
 func TestJoin(t *testing.T) {

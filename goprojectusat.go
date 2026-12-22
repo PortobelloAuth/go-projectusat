@@ -5,11 +5,11 @@ package goprojectusat
 import (
 	"fmt"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer/normalizeroptions"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser"
-	"github.com/PortobelloAuth/go-projectusat/pkg/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer/normalizeroptions"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
 )
 
 // Export the primary interfaces for the package

@@ -3,7 +3,7 @@ package secondaryunit_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/secondaryunit"
+	"github.com/poetic-systems/go-projectusat/pkg/secondaryunit"
 )
 
 func TestNormalize(t *testing.T) {

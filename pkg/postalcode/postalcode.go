@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/textutil"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 // TODO: create or generate an efficient data structure to look up known

@@ -4,15 +4,15 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/country"
-	"github.com/PortobelloAuth/go-projectusat/pkg/highways"
-	"github.com/PortobelloAuth/go-projectusat/pkg/lastline"
-	"github.com/PortobelloAuth/go-projectusat/pkg/postalcode"
-	"github.com/PortobelloAuth/go-projectusat/pkg/region"
-	"github.com/PortobelloAuth/go-projectusat/pkg/streetsuffixes"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/country"
+	"github.com/poetic-systems/go-projectusat/pkg/highways"
+	"github.com/poetic-systems/go-projectusat/pkg/lastline"
+	"github.com/poetic-systems/go-projectusat/pkg/postalcode"
+	"github.com/poetic-systems/go-projectusat/pkg/region"
+	"github.com/poetic-systems/go-projectusat/pkg/streetsuffixes"
 )
 
 // read runs the vocabularies the last line is built from and returns the

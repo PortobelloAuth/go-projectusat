@@ -3,18 +3,18 @@ package pobox_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/token"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/military"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/pobox"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ruralroute"
-	"github.com/PortobelloAuth/go-projectusat/pkg/country"
-	"github.com/PortobelloAuth/go-projectusat/pkg/lastline"
-	"github.com/PortobelloAuth/go-projectusat/pkg/postalcode"
-	"github.com/PortobelloAuth/go-projectusat/pkg/privatemailbox"
-	"github.com/PortobelloAuth/go-projectusat/pkg/region"
-	"github.com/PortobelloAuth/go-projectusat/pkg/streetsuffixes"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/token"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/military"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/pobox"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ruralroute"
+	"github.com/poetic-systems/go-projectusat/pkg/country"
+	"github.com/poetic-systems/go-projectusat/pkg/lastline"
+	"github.com/poetic-systems/go-projectusat/pkg/postalcode"
+	"github.com/poetic-systems/go-projectusat/pkg/privatemailbox"
+	"github.com/poetic-systems/go-projectusat/pkg/region"
+	"github.com/poetic-systems/go-projectusat/pkg/streetsuffixes"
 )
 
 // candidates runs the vocabularies an address is assembled from and returns

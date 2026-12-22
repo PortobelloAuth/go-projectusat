@@ -3,8 +3,8 @@ package parsertest
 import (
 	"strings"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ordinarystreet"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ordinarystreet"
 )
 
 // HteCases are representative addresses for the four failure classes the CMS

@@ -1,6 +1,6 @@
 package parse
 
-import "github.com/PortobelloAuth/go-projectusat/pkg/address"
+import "github.com/poetic-systems/go-projectusat/pkg/address"
 
 // Score and Rung are the ranking arithmetic, exposed for tests.
 //

@@ -54,9 +54,9 @@ import (
 
 	"github.com/poetic-systems/addresstables/puertorico"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/diacritics"
-	"github.com/PortobelloAuth/go-projectusat/pkg/textutil"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/diacritics"
+	"github.com/poetic-systems/go-projectusat/pkg/textutil"
 )
 
 // routeWords is the authoritative vocabulary, in the longest-first order

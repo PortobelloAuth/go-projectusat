@@ -3,7 +3,7 @@ package cityabbreviations_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/cityabbreviations"
+	"github.com/poetic-systems/go-projectusat/pkg/cityabbreviations"
 )
 
 var expansionMap = map[string]string{

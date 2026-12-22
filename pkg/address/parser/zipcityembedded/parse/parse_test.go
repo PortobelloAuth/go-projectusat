@@ -6,13 +6,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/claim"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/zipcityembedded/parse"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ordinarystreet"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/pobox"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/puertorico"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/claim"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/zipcityembedded/parse"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ordinarystreet"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/pobox"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/puertorico"
 	"github.com/poetic-systems/zipcity"
 )
 

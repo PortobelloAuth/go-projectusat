@@ -37,9 +37,9 @@ package parsertest
 //	  16  usaddress tag USPSBoxGroupType has no Address field
 
 import (
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ordinarystreet"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/pobox"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ordinarystreet"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/pobox"
 )
 
 var usAddressGenerated = []usAddressCase{

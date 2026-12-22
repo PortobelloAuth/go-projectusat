@@ -3,8 +3,8 @@ package parser
 import (
 	"fmt"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/zipcityembedded"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/zipcityembedded"
 )
 
 // AddressVerifier functions take an address.Address and return it if it

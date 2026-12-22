@@ -3,8 +3,8 @@ package multipkg_test
 import (
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/normalizer"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/normalizer"
 )
 
 func TestFormatAfterNormalize(t *testing.T) {

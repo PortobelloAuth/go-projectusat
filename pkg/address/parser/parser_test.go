@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/PortobelloAuth/go-projectusat/pkg/address"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser"
-	"github.com/PortobelloAuth/go-projectusat/pkg/address/parser/parsertest"
-	"github.com/PortobelloAuth/go-projectusat/pkg/addresstypes/ordinarystreet"
+	"github.com/poetic-systems/go-projectusat/pkg/address"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser"
+	"github.com/poetic-systems/go-projectusat/pkg/address/parser/parsertest"
+	"github.com/poetic-systems/go-projectusat/pkg/addresstypes/ordinarystreet"
 )
 
 // Distinguish E St from East St
